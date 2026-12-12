@@ -23,4 +23,4 @@ P and Q of every load are scaled together.
 - A 30% load increase raises active losses by about 78%.
 
 ## How to run
-Open `load_growth.ipynb` in Google Colab and run all cells.
+Open `notebooks/01_load_growth.ipynb` in Google Colab and run all cells.
