@@ -5,7 +5,7 @@ Balanced steady-state AC power flow using pandapower (`case33bw()`).
 **Question:** how do load growth, midday PV and evening EV charging change
 voltage, line current and losses?
 
-**Status:** in progress. Base case and load growth are done; PV and EV are next.
+**Status (12 Dec 2026):** base case and load growth are done; PV and EV are next.
 
 ## Results so far
 P and Q of every load are scaled together.
