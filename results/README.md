@@ -30,3 +30,15 @@ From `notebooks/02_midday_pv.ipynb`. PV is at bus 18 and all loads are at 50%.
 | loss_kw | total active line loss (kW) |
 | imax_ka | highest line current (kA) |
 | voltage_rise | bus 18 voltage minus its no-PV voltage (pu) |
+## evening_ev.csv
+From `notebooks/03_evening_ev.ipynb`. All loads are at 100%, with EV load at buses 18, 25 and 33.
+
+| Column | Meaning |
+|---|---|
+| load_factor | load factor (1.0 = base load) |
+| ev_total_mw | total EV charging load (MW) |
+| vmin_pu, vmin_bus | lowest voltage (pu) and its bus |
+| loss_kw | total active line loss (kW) |
+| imax_ka | highest line current (kA) |
+| grid_p_mw | grid supply (MW) |
+| extra_loss_kw | loss minus the no-EV loss (kW) |
