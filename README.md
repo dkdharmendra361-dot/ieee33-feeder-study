@@ -60,7 +60,7 @@ study assumptions, not measured data.
 - 0.9 MW of EV charging adds about 24% to the active load but raises losses by about 60%.
 - Losses rise this much because the chargers are at the ends of branches, so current increases most in the far-end lines.
 - Bus 18 is already below 0.95 pu without EVs, and charging lowers it further.
-- ## Reactive power control of the PV inverter
+## Reactive power control of the PV inverter
 2 MW PV at bus 18, all loads at 50%. The inverter absorbs reactive power to lower
 the voltage. These are chosen study values, not measured data.
 
@@ -76,6 +76,7 @@ the voltage. These are chosen study values, not measured data.
 - About 0.58 Mvar brings bus 18 down to the 1.05 pu limit.
 - At 0.8 Mvar the voltage is 1.036 pu, but losses rise by about 50%.
 - Losses rise because the substation sends the extra reactive power along the feeder.
+- 
 ## Files
 - `notebooks/`: one notebook for each study
 - `results/`: output tables (CSV)
