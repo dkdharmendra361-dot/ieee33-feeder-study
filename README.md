@@ -6,6 +6,19 @@ Balanced steady-state AC power flow using pandapower (`case33bw()`).
 voltage, line current and losses?
 
 **Status (24 Dec 2026):** all four studies are done; final write-up is next.
+## Main findings
+1. The feeder is weak at its far end. Bus 18 is at 0.913 pu at base load, and both load growth and evening EV charging push it lower.
+2. Midday PV helps only when it is small. Losses fall at 0.5 MW but are higher than with no PV from 1 MW, and bus 18 goes above 1.05 pu at 1.5 MW, before the feeder exports any power.
+3. The PV inverter can fix the high voltage by absorbing reactive power, but at a cost: 0.8 Mvar lowers bus 18 from 1.083 to 1.036 pu and raises losses by about 50%.
+
+| Case | Lowest voltage (pu) | Highest voltage (pu) | Loss (kW) | Max current (kA) |
+|---|---|---|---|---|
+| Base load | 0.913 | 1.000 | 202.7 | 0.210 |
+| Load at 130% | 0.884 | 1.000 | 359.8 | 0.279 |
+| Base load + 0.9 MW EV | 0.882 | 1.000 | 323.8 | 0.253 |
+| 50% load, no PV | 0.958 | 1.000 | 47.1 | 0.102 |
+| 50% load + 2 MW PV | 0.984 | 1.083 | 180.1 | 0.082 |
+| 50% load + 2 MW PV, 0.8 Mvar absorbed | 0.976 | 1.036 | 269.5 | 0.099 |
 
 ## Load growth
 P and Q of every load are scaled together.
@@ -76,7 +89,14 @@ the voltage. These are chosen study values, not measured data.
 - About 0.58 Mvar brings bus 18 down to the 1.05 pu limit.
 - At 0.8 Mvar the voltage is 1.036 pu, but losses rise by about 50%.
 - Losses rise because the substation sends the extra reactive power along the feeder.
-- 
+## Assumptions and limitations
+- Balanced three-phase, steady-state power flow. Each case is one snapshot, not a time series.
+- Loads are constant P and Q. PV and EV sizes, locations and load factors are chosen study values.
+- Voltage limits are 0.95 to 1.05 pu. Line thermal limits are not checked, because the test case has no realistic ratings.
+- Protection, dynamics and inverter losses are not modelled.
+
+## Next steps
+Time-series simulation, volt-var control, battery storage and protection.
 ## Files
 - `notebooks/`: one notebook for each study
 - `results/`: output tables (CSV)
