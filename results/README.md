@@ -42,3 +42,22 @@ From `notebooks/03_evening_ev.ipynb`. All loads are at 100%, with EV load at bus
 | imax_ka | highest line current (kA) |
 | grid_p_mw | grid supply (MW) |
 | extra_loss_kw | loss minus the no-EV loss (kW) |
+
+## reactive_power.csv
+From `notebooks/04_reactive_power.ipynb`. PV is 2 MW at bus 18 and all loads are at 50%. The inverter absorbs reactive power.
+
+| Column | Meaning |
+|---|---|
+| load_factor | load factor (0.5 = light load) |
+| pv_mw | PV active power (MW) |
+| pv_q_mvar | PV reactive power (Mvar), negative = absorbed |
+| bus_p_mw | net power at bus 18 (MW), negative = bus exports |
+| v_pu | voltage at bus 18 (pu) |
+| grid_p_mw | grid supply (MW) |
+| vmax_pu, vmax_bus | highest voltage (pu) and its bus |
+| vmin_pu, vmin_bus | lowest voltage (pu) and its bus |
+| loss_kw | total active line loss (kW) |
+| imax_ka | highest line current (kA) |
+| q_absorbed_mvar | reactive power absorbed (Mvar), positive number |
+| s_mva | inverter size needed (MVA) |
+| extra_loss_kw | loss minus the loss with no Q absorbed (kW) |
