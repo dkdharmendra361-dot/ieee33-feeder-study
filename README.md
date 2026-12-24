@@ -31,7 +31,7 @@ The base case is compared with a published result for the same feeder [2].
 This checks the base case only. The PV, EV and reactive power cases are this study's own scenarios.
 
 ## Load growth
-- Base-case losses match a published result (see Validation).
+P and Q of every load are scaled together.
 
 | Load factor | Min voltage (pu), bus 18 | Active loss (kW) | Max line current (kA) |
 |---|---|---|---|
@@ -42,7 +42,7 @@ This checks the base case only. The PV, EV and reactive power cases are this stu
 
 ![Voltage profiles](figures/load_growth_voltage.png)
 
-- Base-case losses match the published reference (about 202.7 kW, 135.1 kvar).
+- Base-case losses match a published result (see Validation).
 - A 30% load increase raises active losses by about 78%.
 
 ## Midday PV at light load
@@ -110,7 +110,7 @@ Time-series simulation, volt-var control, battery storage and protection.
 ## Files
 - `notebooks/`: one notebook for each study
 
-- ## References
+ ## References
 1. M. E. Baran and F. F. Wu, "Network reconfiguration in distribution systems for loss reduction and load balancing," IEEE Transactions on Power Delivery, vol. 4, no. 2, pp. 1401-1407, 1989. Source of the 33-bus feeder.
 2. K. Kandel, P. B. Pun and C. P. Subedi, "11 kV Distribution Feeder Reconfiguration for Power Loss and Voltage Deviation Reduction Using Different Optimization Algorithms," Himalayan Journal of Applied Science and Engineering, vol. 7, no. 1, 2026.
 - `results/`: output tables (CSV)
