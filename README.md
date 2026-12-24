@@ -5,7 +5,7 @@ Balanced steady-state AC power flow using pandapower (`case33bw()`).
 **Question:** how do load growth, midday PV and evening EV charging change
 voltage, line current and losses?
 
-**Status (24 Dec 2026):** all four studies are done; final write-up is next.
+**Status (24 Dec 2026):** complete.
 ## Main findings
 1. The feeder is weak at its far end. Bus 18 is at 0.913 pu at base load, and both load growth and evening EV charging push it lower.
 2. Midday PV helps only when it is small. Losses fall at 0.5 MW but are higher than with no PV from 1 MW, and bus 18 goes above 1.05 pu at 1.5 MW, before the feeder exports any power.
@@ -20,8 +20,18 @@ voltage, line current and losses?
 | 50% load + 2 MW PV | 0.984 | 1.083 | 180.1 | 0.082 |
 | 50% load + 2 MW PV, 0.8 Mvar absorbed | 0.976 | 1.036 | 269.5 | 0.099 |
 
+## Validation
+The base case is compared with a published result for the same feeder [2].
+
+| Quantity | This study | Published [2] |
+|---|---|---|
+| Active loss (kW) | 202.677 | 202.6771 |
+| Reactive loss (kvar) | 135.141 | 135.1409 |
+
+This checks the base case only. The PV, EV and reactive power cases are this study's own scenarios.
+
 ## Load growth
-P and Q of every load are scaled together.
+- Base-case losses match a published result (see Validation).
 
 | Load factor | Min voltage (pu), bus 18 | Active loss (kW) | Max line current (kA) |
 |---|---|---|---|
@@ -99,6 +109,10 @@ the voltage. These are chosen study values, not measured data.
 Time-series simulation, volt-var control, battery storage and protection.
 ## Files
 - `notebooks/`: one notebook for each study
+
+- ## References
+1. M. E. Baran and F. F. Wu, "Network reconfiguration in distribution systems for loss reduction and load balancing," IEEE Transactions on Power Delivery, vol. 4, no. 2, pp. 1401-1407, 1989. Source of the 33-bus feeder.
+2. K. Kandel, P. B. Pun and C. P. Subedi, "11 kV Distribution Feeder Reconfiguration for Power Loss and Voltage Deviation Reduction Using Different Optimization Algorithms," Himalayan Journal of Applied Science and Engineering, vol. 7, no. 1, 2026.
 - `results/`: output tables (CSV)
 - `figures/`: plots
 
