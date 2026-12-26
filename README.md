@@ -109,6 +109,8 @@ the voltage. These are chosen study values, not measured data.
 Time-series simulation, volt-var control, battery storage and protection.
 ## Files
 - `notebooks/`: one notebook for each study
+- `results/`: output tables (CSV)
+- `figures/`: plots
 
  ## References
 1. M. E. Baran and F. F. Wu, "Network reconfiguration in distribution systems for loss reduction and load balancing," IEEE Transactions on Power Delivery, vol. 4, no. 2, pp. 1401-1407, 1989. Source of the 33-bus feeder.
